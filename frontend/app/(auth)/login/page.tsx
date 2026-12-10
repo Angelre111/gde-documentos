@@ -119,7 +119,8 @@ export default function LoginPage() {
             }
         }
 
-        function resize() {
+        // Arrow (no `function`): conserva el estrechamiento de canvas/ctx tras el guard inicial.
+        const resize = () => {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = window.innerWidth;
             height = window.innerHeight;
@@ -129,7 +130,7 @@ export default function LoginPage() {
             initNodes();
         }
 
-        function drawFrame() {
+        const drawFrame = () => {
             ctx.clearRect(0, 0, width, height);
 
             mouseX += (targetX - mouseX) * 0.12;
