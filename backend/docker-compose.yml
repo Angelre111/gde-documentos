@@ -1,0 +1,37 @@
+# Uso:
+#   docker compose up -d --build     # construye y levanta en segundo plano
+#   docker compose logs -f backend   # logs en vivo
+#   docker compose ps                # estado + healthcheck
+#   docker compose down              # para y elimina el contenedor
+#
+# La configuración de la app (DATABASE_URL, JWT_SECRET, etc.) sale de .env.
+# El puerto interno debe seguir siendo 8080 (lo inyecta .env vía PORT);
+# si cambias PORT en .env, ajusta también el mapeo de "ports".
+
+name: gde-escolar
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gde-backend:test
+    env_file:
+      - .env
+    ports:
+      # host:contenedor — el 8080 interno lo fija PORT en .env
+      - "${BACKEND_PORT:-8080}:8080"
+    restart: unless-stopped
+    # Corta limpio antes de que Docker mande SIGKILL a los 10 s.
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,9 @@
+pub mod admin_user;
+pub mod catalog;
+pub mod document;
+pub mod loan;
+pub mod intake;
+pub mod committee;
+pub mod document_version;
+pub mod attachment;
+pub mod dashboard;

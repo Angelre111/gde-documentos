@@ -1,0 +1,9 @@
+pub mod admin_user_repo;
+pub mod catalog_repo;
+pub mod document_repo;
+pub mod loan_repo;
+pub mod intake_repo;
+pub mod committee_repo;
+pub mod document_version_repo;
+pub mod attachment_repo;
+pub mod dashboard_repo;
