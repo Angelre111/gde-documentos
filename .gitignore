@@ -1,0 +1,19 @@
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+cookies.txt
+
+# Rust
+target/
+
+# Frontend
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Logs y sistema
+*.log
+.DS_Store

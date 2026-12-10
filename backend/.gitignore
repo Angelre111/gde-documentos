@@ -1,0 +1,11 @@
+# Backend (Rust)
+/target
+
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+cookies.txt
+
+# Logs
+*.log
