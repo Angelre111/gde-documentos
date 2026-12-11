@@ -11,6 +11,9 @@ const NAV_ITEMS = [
     { href: '/loans', label: 'Préstamos', icon: 'swap_horiz' },
     { href: '/intake', label: 'Bandeja', icon: 'inbox' },
     { href: '/committees', label: 'Comités', icon: 'groups' },
+    { href: '/settings/document-types', label: 'Tipos de documento', icon: 'description' },
+    { href: '/settings/locations', label: 'Ubicaciones', icon: 'place' },
+    { href: '/settings/people', label: 'Personas', icon: 'person' },
 ] as const;
 
 export function SidebarNav() {
